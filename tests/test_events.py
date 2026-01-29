@@ -141,13 +141,52 @@ class TestCatalogEvents:
         assert len(event.payload["candidates"]) == 2
 
     def test_candidate_confidence_validation(self):
-        """Test that confidence must be between 0 and 1."""
+        """Test that confidence must be between 0 and 1 (inclusive)."""
+        from pydantic import ValidationError
+
+        # Test valid values: boundaries and mid-range
+        valid_card = CandidateCard(
+            catalog_card_id="id1",
+            name="Test",
+            set_code="TST",
+            confidence=0.5,
+        )
+        assert valid_card.confidence == 0.5
+
+        # Test lower boundary (0.0 should be valid)
+        valid_lower = CandidateCard(
+            catalog_card_id="id2",
+            name="Test",
+            set_code="TST",
+            confidence=0.0,
+        )
+        assert valid_lower.confidence == 0.0
+
+        # Test upper boundary (1.0 should be valid)
+        valid_upper = CandidateCard(
+            catalog_card_id="id3",
+            name="Test",
+            set_code="TST",
+            confidence=1.0,
+        )
+        assert valid_upper.confidence == 1.0
+
+        # Test invalid values: > 1.0
         with pytest.raises(ValidationError):
             CandidateCard(
-                catalog_card_id="id1",
+                catalog_card_id="id4",
                 name="Test",
                 set_code="TST",
                 confidence=1.5,
+            )
+
+        # Test invalid values: < 0.0
+        with pytest.raises(ValidationError):
+            CandidateCard(
+                catalog_card_id="id5",
+                name="Test",
+                set_code="TST",
+                confidence=-0.1,
             )
 
     def test_catalog_failed_event(self):
