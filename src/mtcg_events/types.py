@@ -39,6 +39,7 @@ class TCGType(str, Enum):
     MTG = "mtg"  # Magic: The Gathering
     POKEMON = "pokemon"
     YUGIOH = "yugioh"
+    LAIREN = "lairen"  # Lairen TCG (Argentine trading card game)
 
 
 class DeckFormat(str, Enum):
