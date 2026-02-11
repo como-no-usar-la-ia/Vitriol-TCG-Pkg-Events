@@ -9,6 +9,7 @@ class IngestionSource(str, Enum):
     CSV = "csv"
     IMPORT = "import"
     PASTE = "paste"
+    API = "api"
 
 
 class CardCondition(str, Enum):
