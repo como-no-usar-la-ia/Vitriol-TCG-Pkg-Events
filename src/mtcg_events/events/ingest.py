@@ -75,7 +75,7 @@ class IngestAcceptedEvent(BusinessEventEnvelope):
             idempotency_key=idempotency_key,
             payload={
                 "batch_id": str(batch_id),
-                "source": source.value,
+                "source": str(source.value),  # Serialize enum as string
                 "item_count": item_count,
                 "accepted_at": occurred_at.isoformat(),
             },
