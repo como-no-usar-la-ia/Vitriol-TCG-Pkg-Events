@@ -81,6 +81,7 @@ class TestCatalogEvents:
     def test_catalog_resolved_event(self):
         """Test creating CatalogResolvedEvent."""
         card_info = ResolvedCardInfo(
+            catalog_item_id="550e8400-e29b-41d4-a716-446655440000",
             catalog_card_id="scryfall-abc123",
             name="Lightning Bolt",
             set_code="A25",

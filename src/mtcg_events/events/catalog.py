@@ -15,8 +15,11 @@ class ResolvedCardInfo(BaseModel):
 
     model_config = ConfigDict(frozen=True)
 
+    catalog_item_id: str
+    """Internal UUID of the catalog item (primary key in catalog_item table)"""
+
     catalog_card_id: str
-    """External card ID in the catalog (e.g., Scryfall ID)"""
+    """External card ID in the catalog (e.g., Scryfall ID) - deprecated, use catalog_item_id"""
 
     name: str
     """Card name"""
