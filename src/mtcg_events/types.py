@@ -26,6 +26,7 @@ class ResolutionReason(str, Enum):
     """Reason why a card could not be resolved."""
     AMBIGUOUS = "ambiguous"
     NOT_FOUND = "not_found"
+    NOT_IN_CATALOG = "not_in_catalog"
     INVALID_FORMAT = "__REDACTADO_AUTHORIZATION__"
 
 
