@@ -42,6 +42,11 @@ from .events import (
     # Deck
     DeckGeneratedEvent,
     DeckFailedEvent,
+    # Social
+    FriendshipRequestSentEvent,
+    FriendshipAcceptedEvent,
+    FriendshipRemovedEvent,
+    UserBlockedEvent,
 )
 from .events.catalog import CandidateCard, ResolvedCardInfo
 from .events.deck import DeckCard
@@ -91,4 +96,9 @@ __all__ = [
     "DeckGeneratedEvent",
     "DeckFailedEvent",
     "DeckCard",
+    # Social Events
+    "FriendshipRequestSentEvent",
+    "FriendshipAcceptedEvent",
+    "FriendshipRemovedEvent",
+    "UserBlockedEvent",
 ]
