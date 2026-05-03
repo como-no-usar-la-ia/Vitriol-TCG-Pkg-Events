@@ -1,5 +1,6 @@
 """Event schemas for MTCG."""
 
+from .auth import UserUpdatedEvent
 from .catalog import CatalogFailedEvent, CatalogResolvedEvent, CatalogUnresolvedEvent
 from .deck import DeckFailedEvent, DeckGeneratedEvent
 from .ingest import IngestAcceptedEvent, IngestFailedEvent
@@ -13,6 +14,8 @@ from .social import (
 from .vector import VectorFailedEvent, VectorIndexedEvent
 
 __all__ = [
+    # Auth events
+    "UserUpdatedEvent",
     # Ingest events
     "IngestAcceptedEvent",
     "IngestFailedEvent",

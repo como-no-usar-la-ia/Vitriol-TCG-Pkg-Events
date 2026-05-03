@@ -25,6 +25,8 @@ from .commands.deck import DeckConstraints
 
 # Events
 from .events import (
+    # Auth
+    UserUpdatedEvent,
     # Ingest
     IngestAcceptedEvent,
     IngestFailedEvent,
@@ -57,6 +59,8 @@ __version__ = "0.1.0"
 __all__ = [
     # Version
     "__version__",
+    # Auth Events
+    "UserUpdatedEvent",
     # Envelope
     "EventEnvelope",
     "CommandEnvelope",
