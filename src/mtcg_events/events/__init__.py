@@ -2,7 +2,6 @@
 
 from .auth import UserUpdatedEvent
 from .catalog import CatalogFailedEvent, CatalogResolvedEvent, CatalogUnresolvedEvent
-from .deck import DeckFailedEvent, DeckGeneratedEvent
 from .ingest import IngestAcceptedEvent, IngestFailedEvent
 from .library import LibraryItemAddedEvent, LibraryItemRemovedEvent, LibraryItemUpdatedEvent
 from .social import (
@@ -30,9 +29,6 @@ __all__ = [
     # Vector events
     "VectorIndexedEvent",
     "VectorFailedEvent",
-    # Deck events
-    "DeckGeneratedEvent",
-    "DeckFailedEvent",
     # Social events
     "FriendshipRequestSentEvent",
     "FriendshipAcceptedEvent",

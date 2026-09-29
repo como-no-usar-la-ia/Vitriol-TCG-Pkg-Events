@@ -64,8 +64,6 @@ json_data = event.model_dump_json()
 - `LibraryItemRemovedEvent` - evt.library.item_removed.v1
 - `VectorIndexedEvent` - evt.vector.indexed.v1
 - `VectorFailedEvent` - evt.vector.failed.v1
-- `DeckGeneratedEvent` - evt.deck.generated.v1
-- `DeckFailedEvent` - evt.deck.failed.v1
 
 ## Testing
 

@@ -23,10 +23,6 @@ from mtcg_events import (
     # Vector events
     VectorIndexedEvent,
     VectorFailedEvent,
-    # Deck events
-    DeckGeneratedEvent,
-    DeckFailedEvent,
-    DeckCard,
     # Types
     IngestionSource,
     ResolutionReason,
@@ -308,76 +304,6 @@ class TestVectorEvents:
         )
         assert event.event_type == "evt.vector.failed.v1"
         assert event.payload["retry_count"] == 3
-
-
-class TestDeckEvents:
-    """Tests for deck domain events."""
-
-    def test_deck_generated_event(self):
-        """Test creating DeckGeneratedEvent."""
-        main_deck = [
-            DeckCard(
-                catalog_card_id="id1",
-                card_name="Lightning Bolt",
-                quantity=4,
-                category="spell",
-                is_owned=True,
-            ),
-            DeckCard(
-                catalog_card_id="id2",
-                card_name="Mountain",
-                quantity=20,
-                category="land",
-                is_owned=True,
-            ),
-        ]
-        event = DeckGeneratedEvent.create(
-            event_id=uuid4(),
-            occurred_at=datetime.now(UTC),
-            tenant_id="tenant-123",
-            user_id="user-456",
-            correlation_id="corr-789",
-            idempotency_key="idem-001",
-            request_id=uuid4(),
-            deck_id=uuid4(),
-            deck_name="Mono Red Burn",
-            tcg=TCGType.MTG,
-            format=DeckFormat.MODERN,
-            main_deck=main_deck,
-            strategy_notes="Fast aggro deck",
-            estimated_price=150.0,
-        )
-        assert event.event_type == "evt.deck.generated.v1"
-        assert event.payload["deck_name"] == "Mono Red Burn"
-        assert event.payload["card_count"] == 24  # 4 + 20
-        assert len(event.payload["main_deck"]) == 2
-
-    def test_deck_card_quantity_validation(self):
-        """Test that deck card quantity must be positive."""
-        with pytest.raises(ValidationError):
-            DeckCard(
-                catalog_card_id="id1",
-                card_name="Test",
-                quantity=0,
-            )
-
-    def test_deck_failed_event(self):
-        """Test creating DeckFailedEvent."""
-        event = DeckFailedEvent.create(
-            event_id=uuid4(),
-            occurred_at=datetime.now(UTC),
-            tenant_id="tenant-123",
-            user_id="user-456",
-            correlation_id="corr-789",
-            idempotency_key="idem-001",
-            request_id=uuid4(),
-            tcg=TCGType.POKEMON,
-            format=DeckFormat.POKEMON_STANDARD,
-            error_code="GENERATION_FAILED",
-            error_message="Insufficient card pool",
-        )
-        assert event.event_type == "evt.deck.failed.v1"
-        assert event.payload["error_code"] == "GENERATION_FAILED"
 
 
 class TestEventSerialization:

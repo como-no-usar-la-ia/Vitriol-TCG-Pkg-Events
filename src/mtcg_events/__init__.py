@@ -41,9 +41,6 @@ from .events import (
     # Vector
     VectorIndexedEvent,
     VectorFailedEvent,
-    # Deck
-    DeckGeneratedEvent,
-    DeckFailedEvent,
     # Social
     FriendshipRequestSentEvent,
     FriendshipAcceptedEvent,
@@ -51,7 +48,6 @@ from .events import (
     UserBlockedEvent,
 )
 from .events.catalog import CandidateCard, ResolvedCardInfo
-from .events.deck import DeckCard
 from .events.library import LibraryItemData
 
 __version__ = "0.1.0"
@@ -96,10 +92,6 @@ __all__ = [
     # Vector Events
     "VectorIndexedEvent",
     "VectorFailedEvent",
-    # Deck Events
-    "DeckGeneratedEvent",
-    "DeckFailedEvent",
-    "DeckCard",
     # Social Events
     "FriendshipRequestSentEvent",
     "FriendshipAcceptedEvent",
